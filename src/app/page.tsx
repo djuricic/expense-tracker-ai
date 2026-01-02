@@ -1,101 +1,99 @@
-import Image from "next/image";
+'use client';
 
-export default function Home() {
+import React from 'react';
+import { Plus, ArrowRight } from 'lucide-react';
+import Link from 'next/link';
+import { Button, Loading } from '@/components/ui';
+import { SummaryCards, MonthlyTrendChart, CategoryBreakdownChart, CategoryList } from '@/components/dashboard';
+import { useExpenses } from '@/context/ExpenseContext';
+
+export default function DashboardPage() {
+  const { expenses, isLoading } = useExpenses();
+
+  if (isLoading) {
+    return <Loading size="lg" text="Loading dashboard..." />;
+  }
+
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <div className="space-y-6">
+      {/* Page Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold text-gray-900">Dashboard</h1>
+          <p className="text-gray-500 mt-1">
+            Track your spending and manage your expenses
+          </p>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+        <Link href="/add">
+          <Button leftIcon={<Plus className="w-4 h-4" />}>
+            Add Expense
+          </Button>
+        </Link>
+      </div>
+
+      {/* Summary Cards */}
+      <SummaryCards />
+
+      {/* Charts Section */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <MonthlyTrendChart />
+        <CategoryBreakdownChart />
+      </div>
+
+      {/* Category List & Quick Actions */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <CategoryList />
+
+        {/* Quick Actions */}
+        <div className="bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl p-6 text-white">
+          <h3 className="text-lg font-semibold mb-2">Quick Actions</h3>
+          <p className="text-indigo-100 mb-4">
+            Manage your expenses efficiently with these quick actions.
+          </p>
+          <div className="space-y-3">
+            <Link href="/add" className="block">
+              <div className="bg-white/10 hover:bg-white/20 transition-colors rounded-lg p-4 flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <Plus className="w-5 h-5" />
+                  <span className="font-medium">Add New Expense</span>
+                </div>
+                <ArrowRight className="w-5 h-5" />
+              </div>
+            </Link>
+            <Link href="/expenses" className="block">
+              <div className="bg-white/10 hover:bg-white/20 transition-colors rounded-lg p-4 flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                  </svg>
+                  <span className="font-medium">View All Expenses</span>
+                </div>
+                <ArrowRight className="w-5 h-5" />
+              </div>
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      {/* Empty State for New Users */}
+      {expenses.length === 0 && (
+        <div className="bg-white rounded-xl border border-gray-100 p-8 text-center">
+          <div className="max-w-md mx-auto">
+            <div className="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <Plus className="w-8 h-8 text-indigo-600" />
+            </div>
+            <h3 className="text-lg font-semibold text-gray-900 mb-2">
+              Start Tracking Your Expenses
+            </h3>
+            <p className="text-gray-500 mb-6">
+              Add your first expense to begin tracking your spending habits and gain insights into your finances.
+            </p>
+            <Link href="/add">
+              <Button size="lg">Add Your First Expense</Button>
+            </Link>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
